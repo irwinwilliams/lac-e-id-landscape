@@ -4,6 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Red GEALC & LAC e-ID Strategy Map</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-17K9TMRZWR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-17K9TMRZWR', {
+      page_location: 'https://blog.irwinwilliams.com/lac-e-id-landscape',
+      page_title: 'Red GEALC & LAC e-ID Strategy Map'
+    });
+    // GA event helper
+    function trackEvent(eventName, params) {
+      if (typeof gtag === 'function') gtag('event', eventName, params);
+    }
+  </script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -43,6 +58,10 @@ const COUNTRIES_DATA = [
     scale: '1,700+ online public services integrated',
     risk: 'Low - OECD recommends strengthening MFA and trust framework.',
     milestone: '29M+ ID cards & 3.3M passports issued via Idemia since 2012.',
+    vendor: 'Idemia',
+    legalStatus: 'Active',
+    idlacStatus: 'Live Member',
+    narrative: "Chile\'s ClaveÚnica is the most mature digital identity ecosystem in LAC. An OECD report (Dec 2025) specifically assessed the strategy, recommending stronger MFA. The 10-year Idemia contract (renewed 2022) demonstrates that long-term vendor partnerships with clear SLAs create institutional stability — a lesson for Caribbean states plagued by short procurement cycles.",
     references: [
       { label: 'OECD: Implementing Chile\'s National Digital Identity Strategy (Dec 2025)', url: 'https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/implementing-chile-s-national-digital-identity-strategy_e5ff1a19/04a67b8b-en.pdf' },
       { label: 'BiometricUpdate: OECD Chile Digital ID Strategy (Dec 2025)', url: 'https://www.biometricupdate.com/202512/oecd-suggests-measures-to-strengthen-chiles-digital-id-rollout-strategy' },
@@ -61,6 +80,10 @@ const COUNTRIES_DATA = [
     scale: 'Buenos Aires miBA: 60+ verifiable credentials (birth certs, licenses, etc.)',
     risk: 'Medium - QuarkID is city-level (Buenos Aires), not yet national.',
     milestone: 'QuarkID recognized as UN Digital Public Good (Sep 2024).',
+    vendor: 'National + QuarkID',
+    legalStatus: 'Active',
+    idlacStatus: 'Onboarding',
+    narrative: "Argentina\'s identity landscape splits between the national Mi Argentina super-app and Buenos Aires\' QuarkID SSI platform (UN Digital Public Good, Sep 2024). QuarkID demonstrates Verifiable Credentials at municipal scale before national adoption — a \"city-first\" playbook. Open-source codebase available for CARICOM evaluation. Risk: remains city-level, not yet nationally integrated.",
     references: [
       { label: 'BiometricUpdate: Buenos Aires QuarkID Decentralized Identity (Oct 2024)', url: 'https://www.biometricupdate.com/202410/buenos-aires-moves-from-centralized-to-decentralized-digital-identity-with-quarkid' },
       { label: 'Mi Argentina (Official Government Portal)', url: 'https://www.argentina.gob.ar/miargentina' },
@@ -79,6 +102,10 @@ const COUNTRIES_DATA = [
     scale: 'First LAC country for cross-border digital ID with Brazil via Mercosur Digital Citizen',
     risk: 'Low - Strong institutional backing (AGESIC, IDB partnership).',
     milestone: 'Mercosur Digital Citizen pilot expanding to Argentina, Paraguay.',
+    vendor: 'National (UCE/AGESIC)',
+    legalStatus: 'Active',
+    idlacStatus: 'Live Member (Technical Lead)',
+    narrative: "Uruguay is the regional benchmark. Its federated model delegates authentication to four regulated providers overseen by UCE. Integrated with 190+ digital services and 17M auths/year. The \"Uruguay Lesson\": utility drives adoption — when a digital ID becomes the key to 1,500+ online procedures, perceived value outweighs privacy concerns.",
     references: [
       { label: 'BiometricUpdate: Mercosur Cross-Border Digital ID Initiative (Nov 2024)', url: 'https://www.biometricupdate.com/202411/mercosur-nations-launch-cross-border-digital-id-initiative' },
       { label: 'AGESIC - Agencia de Gobierno Electrónico (Official)', url: 'https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/' },
@@ -97,6 +124,10 @@ const COUNTRIES_DATA = [
     scale: 'Mandatory biometric boarding for airports & ports (policy in consultation Jan 2026)',
     risk: 'Medium - LGPD consent issues; logistical complexity across states.',
     milestone: 'First maritime port biometric pilot at Port of Santos (Feb 2026).',
+    vendor: 'Serpro (state-owned)',
+    legalStatus: 'Active (LGPD)',
+    idlacStatus: 'Live Member',
+    narrative: "Brazil adopted CPF as the sole identifier, solving legacy fragmented state-level IDs. The critical 2026 move: mandatory gov.br for airport boarding. QR-code processing dropped times from 2 min to 25 sec at Guarulhos. This creates a high-velocity enrollment feedback loop — digital identity as direct catalyst for transport efficiency.",
     references: [
       { label: 'BiometricUpdate: Brazil Mandatory Biometric Boarding (Feb 2026)', url: 'https://www.biometricupdate.com/202602/brazil-prepares-to-introduce-mandatory-biometric-boarding-for-ports-and-airports' },
       { label: 'BiometricUpdate: Mercosur Digital Citizen (Nov 2024)', url: 'https://www.biometricupdate.com/202411/mercosur-nations-launch-cross-border-digital-id-initiative' },
@@ -115,6 +146,10 @@ const COUNTRIES_DATA = [
     scale: 'New identity card design with enhanced security (Oct 2025)',
     risk: 'Low - Strong data privacy law (Ley 8968). TSE-managed.',
     milestone: 'Expanded digital wallet with verifiable credentials planned.',
+    vendor: 'GET Group',
+    legalStatus: 'Active (Ley 8968)',
+    idlacStatus: 'Onboarding',
+    narrative: "Costa Rica\'s advantage is its strong legal foundation: Ley 8968 (Data Protection Law) provides statutory privacy protections many Caribbean states lack. TSE manages the identity system with institutional independence. The \"Costa Rica playbook\": strong legal framework first, technology deployment second — smoother rollout than the inverse approach seen in Guyana.",
     references: [
       { label: 'BiometricUpdate: Costa Rica Rolls Out Digital Identity App (Sep 2025)', url: 'https://www.biometricupdate.com/202509/costa-rica-rolls-out-national-digital-identity-app' },
       { label: 'BiometricUpdate: GET Group Maker of Costa Rica ID App (Oct 2025)', url: 'https://www.biometricupdate.com/202510/get-group-revealed-as-maker-of-costa-ricas-national-digital-id-app' },
@@ -133,6 +168,10 @@ const COUNTRIES_DATA = [
     scale: 'Joined 50-in-5 DPI campaign (May 2025); PM received first NIDS card',
     risk: 'High - Government acknowledges "low trust environment"; voluntary adoption.',
     milestone: 'Biometric enrollment centers + mobile units expanding across Jamaica.',
+    vendor: 'TBD',
+    legalStatus: 'Partial (voluntary since 2019 ruling)',
+    idlacStatus: 'Not yet',
+    narrative: "A cautionary tale on trust-as-infrastructure. Stymied for decades by public apprehension and legal challenges. 2019 Supreme Court ruling declared mandatory enrollment unconstitutional, forcing a voluntary redesign. Key 2026 achievement: NIN converges with existing TRN, reducing administrative friction. Strategy: continuous trust-building through voluntary pilots and community engagement.",
     references: [
       { label: 'BiometricUpdate: Jamaica Begins Rolling Out National ID (Nov 2024)', url: 'https://www.biometricupdate.com/202411/jamaica-begins-rolling-out-national-id' },
       { label: 'BiometricUpdate: Jamaica Digital Trust Analysis (Jul 2025)', url: 'https://www.biometricupdate.com/202507/analysis-delves-into-digital-trust-barrier-facing-jamaicas-national-id' },
@@ -152,6 +191,10 @@ const COUNTRIES_DATA = [
     scale: 'Joined 50-in-5 DPI campaign (May 2025); aims to digitize 80% of govt processes',
     risk: 'High - Supreme Court struck down biometric phone register in 2021; similar legal challenges possible.',
     milestone: 'Veracruz first state to issue biometric CURPs with high public uptake.',
+    vendor: 'Idemia',
+    legalStatus: 'Legal risk (2021 Supreme Court precedent)',
+    idlacStatus: 'Not yet',
+    narrative: "The largest single digital ID addressable market in LAC (140M+ citizens). Mexico possesses raw biometric infrastructure for rapid digitization. Significant legal risk: Supreme Court struck down mandatory biometric phone register in 2021 — similar challenges to Llave MX are probable. Veracruz provides early evidence of demand. Industry observers note Mexico \"could become a Brazil-sized digital ID market.\"",
     references: [
       { label: 'BiometricUpdate: Mexico New Biometric National ID (Apr 2025)', url: 'https://www.biometricupdate.com/202504/mexico-gets-new-biometric-national-identity-document-2' },
       { label: 'BiometricUpdate: Mexico Joins 50-in-5 DPI Campaign (May 2025)', url: 'https://www.biometricupdate.com/202505/50-in-5-dpi-campaign-adds-jamaica-and-mexico' },
@@ -170,6 +213,10 @@ const COUNTRIES_DATA = [
     scale: 'Digital ID valid as travel document in Andean region; bank facial auth pilot',
     risk: 'Medium - Ordered World (Worldcoin) shutdown Oct 2025 over data protection; privacy concerns remain.',
     milestone: 'Digital Identity 2.0 launched Nov 2023 with biometric transactions and digital signatures.',
+    vendor: 'Idemia',
+    legalStatus: 'Active',
+    idlacStatus: 'Live Member',
+    narrative: "Colombia\'s Cedula Digital 2.0 (Nov 2023) enables biometric transactions and digital signatures. 74M civil records digitized, 5M+ digital IDs issued. Valid as an Andean region travel document. The Oct 2025 Worldcoin shutdown order signals strong data protection enforcement posture. Financial inclusion gains are driving the digital ID push.",
     references: [
       { label: 'BiometricUpdate: Colombia Launches Digital Identity 2.0 (Nov 2023)', url: 'https://www.biometricupdate.com/202311/colombia-launches-digital-identity-2-0' },
       { label: 'BiometricUpdate: Colombia Digital ID Financial Inclusion (Aug 2024)', url: 'https://www.biometricupdate.com/202408/colombias-digital-identity-initiative-sets-up-financial-inclusion-gains' },
@@ -188,6 +235,10 @@ const COUNTRIES_DATA = [
     scale: 'Biometric scanners deployed at Jorge Chávez Intl Airport; US-Peru prison biometrics cooperation',
     risk: 'Medium - RENIEC faced institutional criticism in 2024; governance instability.',
     milestone: 'MOSIP signed agreement Mar 2024 to support inclusive digital ID in Peru and LATAM.',
+    vendor: 'MOSIP / Tech5',
+    legalStatus: 'Active',
+    idlacStatus: 'Not yet',
+    narrative: "Peru\'s MOSIP adoption (Mar 2024) could catalyze a LAC-wide open-source movement. Zero licensing costs disrupt proprietary models, but require strong in-house technical capacity that most Caribbean states currently lack. Tech5 face biometrics deployed at Jorge Chavez airport (Feb 2025).",
     references: [
       { label: 'BiometricUpdate: Peru RENIEC Chooses Tech5 Face Biometrics (Feb 2025)', url: 'https://www.biometricupdate.com/202502/perus-reniec-chooses-tech5-for-face-biometrics-platform' },
       { label: 'BiometricUpdate: MOSIP Signs Peru Agreement (Mar 2024)', url: 'https://www.biometricupdate.com/202403/mosip-signs-peru-agreement-commits-to-inclusive-digital-id-pursuits-in-latam' },
@@ -206,6 +257,10 @@ const COUNTRIES_DATA = [
     scale: 'Included in Mercosur Digital Citizen pilot expansion (alongside Argentina)',
     risk: 'Medium - Dependent on regional integration timeline; digital infrastructure gaps.',
     milestone: 'Mercosur Digital Citizen pilot expanding to include Paraguay.',
+    vendor: 'TBD',
+    legalStatus: 'Preparatory',
+    idlacStatus: 'Onboarding',
+    narrative: 'Included in Mercosur Digital Citizen pilot expansion alongside Argentina. Civil registry modernization underway but significant digital infrastructure gaps remain.',
     references: [
       { label: 'BiometricUpdate: Mercosur Cross-Border Digital ID (Nov 2024)', url: 'https://www.biometricupdate.com/202411/mercosur-nations-launch-cross-border-digital-id-initiative' },
       { label: 'Red GEALC: Paraguay Country Profile', url: 'https://www.redgealc.org/paises/paraguay/' }
@@ -222,6 +277,10 @@ const COUNTRIES_DATA = [
     scale: 'E-government services portal; electronic signature framework active',
     risk: 'Medium - Political instability and security challenges divert focus from digital ID.',
     milestone: 'EU-LAC Digital Alliance participant; e-signature framework operational.',
+    vendor: 'National',
+    legalStatus: 'Preparatory',
+    idlacStatus: 'Not yet',
+    narrative: 'EU-LAC Digital Alliance participant. E-signature framework operational, but political instability and security challenges continue to divert focus from digital ID priorities.',
     references: [
       { label: 'Red GEALC: Ecuador Country Profile', url: 'https://www.redgealc.org/paises/ecuador/' },
       { label: 'BiometricUpdate: EU-LAC Digital Alliance Policy Dialogue (May 2025)', url: 'https://www.biometricupdate.com/202505/eu-lac-nations-agree-to-foster-digital-govt-interoperable-dpi-for-shared-growth' }
@@ -238,6 +297,10 @@ const COUNTRIES_DATA = [
     scale: 'E-government portal; digital signature legislation in place',
     risk: 'Medium - Implementation pace slow; limited public digital ID services.',
     milestone: 'Red GEALC member with active participation in regional digital identity dialogues.',
+    vendor: 'National',
+    legalStatus: 'Preparatory',
+    idlacStatus: 'Not yet',
+    narrative: 'Digital signature legislation in place but implementation pace is slow. Active Red GEALC participant in regional digital identity dialogues.',
     references: [
       { label: 'Red GEALC: Panama Country Profile', url: 'https://www.redgealc.org/paises/panama/' },
       { label: 'BiometricUpdate: EU-LAC Digital Alliance (May 2025)', url: 'https://www.biometricupdate.com/202505/eu-lac-nations-agree-to-foster-digital-govt-interoperable-dpi-for-shared-growth' }
@@ -254,6 +317,10 @@ const COUNTRIES_DATA = [
     scale: 'Digital government strategy under OGTIC (Oficina Gubernamental de TIC)',
     risk: 'Low-Medium - Strong institutional framework; digital services expanding.',
     milestone: 'OGTIC advancing digital government interoperability and citizen services.',
+    vendor: 'National (JCE)',
+    legalStatus: 'Active',
+    idlacStatus: 'Onboarding',
+    narrative: 'Strong institutional framework under JCE and OGTIC. Biometric cedula with chip is operational. Digital services expanding with OGTIC driving interoperability. Positioned as an idLAC onboarding member.',
     references: [
       { label: 'Red GEALC: Dominican Republic Country Profile', url: 'https://www.redgealc.org/paises/republica-dominicana/' },
       { label: 'OGTIC - Oficina Gubernamental de TIC (Official)', url: 'https://ogtic.gob.do/' }
@@ -270,6 +337,10 @@ const COUNTRIES_DATA = [
     scale: 'Bitcoin legal tender ecosystem; digital government services emerging',
     risk: 'High - Political centralization concerns; crypto-ID linkage is experimental.',
     milestone: 'Unique focus on cryptocurrency-linked identity in the region.',
+    vendor: 'National',
+    legalStatus: 'Unclear (crypto-ID experimental)',
+    idlacStatus: 'Not yet',
+    narrative: 'Unique regional focus on cryptocurrency-linked identity via Chivo Wallet. Political centralization concerns and experimental crypto-ID linkage create high risk profile.',
     references: [
       { label: 'Red GEALC: El Salvador Country Profile', url: 'https://www.redgealc.org/paises/el-salvador/' }
     ]
@@ -285,6 +356,10 @@ const COUNTRIES_DATA = [
     scale: 'Hosted XIX Red GEALC Annual Meeting (Oct 2025); EU Global Gateway digital govt project',
     risk: 'High - Governance challenges; limited digital infrastructure in rural areas.',
     milestone: 'XIX Red GEALC Annual Meeting hosted in Guatemala (Oct 2025).',
+    vendor: 'National',
+    legalStatus: 'Preparatory',
+    idlacStatus: 'Not yet',
+    narrative: 'Hosted XIX Red GEALC Annual Meeting (Oct 2025), signaling engagement with regional digital identity coordination. EU Global Gateway project providing digital government support. Governance challenges and rural infrastructure gaps remain significant barriers.',
     references: [
       { label: 'Red GEALC: XIX Annual Meeting in Guatemala (Oct 2025)', url: 'https://www.redgealc.org/contenido-general/noticias/xix-reunion-anual-de-la-red-gealc/' },
       { label: 'BiometricUpdate: EU-LAC Digital Alliance (May 2025)', url: 'https://www.biometricupdate.com/202505/eu-lac-nations-agree-to-foster-digital-govt-interoperable-dpi-for-shared-growth' },
@@ -302,6 +377,10 @@ const COUNTRIES_DATA = [
     scale: 'EU Global Gateway digital justice project active; e-government services expanding',
     risk: 'Medium - Implementation capacity constraints; public uptake uncertain.',
     milestone: 'EU-LAC Digital Alliance digital justice initiative underway.',
+    vendor: 'TBD',
+    legalStatus: 'Preparatory',
+    idlacStatus: 'Not yet',
+    narrative: 'Formally joined the 50-in-5 DPI campaign, signaling a pivot toward integrated DPI (Identity, Payments, Data Exchange). EU-funded digital justice initiative underway. Implementation capacity constraints remain the primary challenge.',
     references: [
       { label: 'BiometricUpdate: EU-LAC Digital Alliance (May 2025)', url: 'https://www.biometricupdate.com/202505/eu-lac-nations-agree-to-foster-digital-govt-interoperable-dpi-for-shared-growth' },
       { label: 'Red GEALC: Trinidad and Tobago Country Profile', url: 'https://www.redgealc.org/paises/trinidad-and-tobago/' }
@@ -311,14 +390,20 @@ const COUNTRIES_DATA = [
     id: 'barbados',
     name: 'Barbados',
     coords: [13.1939, -59.5432],
-    maturity: 'PREPARATORY',
-    headline: 'EU-Funded Digital Health & National ID',
-    stats: 'National registration system; digital health initiative with EU support',
-    tech: 'National ID card system / EU Global Gateway digital health project',
-    scale: 'EU-funded digital health project active; government digitalization ongoing',
-    risk: 'Low-Medium - Small population advantage; strong governance institutions.',
-    milestone: 'EU-LAC Digital Alliance digital health project in Barbados.',
+    maturity: 'EMERGING',
+    headline: 'Trident ID Expansion & BimPay Integration',
+    stats: 'Trident ID platform active; BimPay payment rail integration 2026',
+    tech: 'Trident ID Platform / BimPay instant payments / EU digital health project',
+    scale: 'One-stop-shop platform for public and private services; mobile identity mid-2026',
+    risk: 'Low-Medium - Choice-based model; strong governance institutions; small population advantage.',
+    milestone: 'Trident ID expansion with private sector service onboarding in 2026.',
+    vendor: 'National',
+    legalStatus: 'Active',
+    idlacStatus: 'Not yet',
+    narrative: 'Expanding Trident ID as a one-stop-shop platform integrating public and private services, including BimPay instant payments. Emphasizing a choice-based model to mitigate public apprehension. Small population advantage enables faster iteration.',
     references: [
+      { label: 'Barbados Today: Trident ID Expansion (Jan 2026)', url: 'https://barbadostoday.bb/2026/01/01/more-features-to-be-added-but-minister-says-barbadians-have-choice-to-sign-on/' },
+      { label: 'BiometricUpdate: Barbados Digital ID Digitization (Jan 2026)', url: 'https://www.biometricupdate.com/202601/barbados-to-expedite-digital-id-public-sector-digitization-this-year' },
       { label: 'BiometricUpdate: EU-LAC Digital Alliance (May 2025)', url: 'https://www.biometricupdate.com/202505/eu-lac-nations-agree-to-foster-digital-govt-interoperable-dpi-for-shared-growth' },
       { label: 'Red GEALC: Barbados Country Profile', url: 'https://www.redgealc.org/paises/barbados/' }
     ]
@@ -334,6 +419,10 @@ const COUNTRIES_DATA = [
     scale: 'Civil registry modernization with international support; e-government services limited',
     risk: 'High - Governance and security challenges; digital infrastructure gaps.',
     milestone: 'Red GEALC member; civil registry modernization ongoing.',
+    vendor: 'National',
+    legalStatus: 'Preparatory',
+    idlacStatus: 'Not yet',
+    narrative: 'Civil registry modernization ongoing with international support. Governance and security challenges alongside digital infrastructure gaps remain primary barriers to progress.',
     references: [
       { label: 'Red GEALC: Honduras Country Profile', url: 'https://www.redgealc.org/paises/honduras/' }
     ]
@@ -342,14 +431,19 @@ const COUNTRIES_DATA = [
     id: 'stkittsnevis',
     name: 'St. Kitts & Nevis',
     coords: [17.3578, -62.782],
-    maturity: 'PREPARATORY',
-    headline: 'Biometric CBI + Taiwan Digital ID Project',
-    stats: 'Biometric verification for CBI program launching Q1 2026',
-    tech: 'Fingerprint + facial biometrics for CBI / Taiwan-assisted Digital Identity Authentication Project',
-    scale: 'Taiwan Technical Mission advancing digital ID infrastructure (Nov 2025)',
-    risk: 'Low - Small-state advantage; strong international partnerships.',
-    milestone: 'CBI biometric verification + e-government digital identity roadmap.',
+    maturity: 'EMERGING',
+    headline: 'PKI Blueprint + Biometric CBI Program',
+    stats: '25,000 digital IDs target by mid-2026; face lanes: 50s → 3s processing',
+    tech: 'PKI (Cybernetica) / Taiwan ICDF / fingerprint + facial biometrics for CBI',
+    scale: 'OECS model for small-state digital governance; 96% border processing improvement',
+    risk: 'Low - Small-state advantage; strong international partnerships (Estonia, Taiwan).',
+    milestone: 'CBI biometric verification + regional PKI standard for OECS.',
+    vendor: 'Cybernetica',
+    legalStatus: 'Active',
+    idlacStatus: 'Not yet',
+    narrative: "Positioned as a \"leader in digital governance\" via standards-based PKI infrastructure. Partnership with Cybernetica (Estonia) and Taiwan ICDF. 96% border processing improvement through biometric face lanes. Sets a global standard for how SIDS can leapfrog legacy processes. The most directly relevant template for other small island states.",
     references: [
+      { label: 'BiometricUpdate: St. Kitts 25K Digital IDs by 2026 (Jul 2025)', url: 'https://www.biometricupdate.com/202507/st-kitts-and-nevis-to-issue-over-25k-national-digital-id-cards-in-2026' },
       { label: 'BiometricUpdate: St. Kitts Biometric CBI Program (Feb 2026)', url: 'https://www.biometricupdate.com/202602/st-kitts-and-nevis-adds-biometric-verification-to-citizenship-by-investment-program' },
       { label: 'BiometricUpdate: Taiwan Digital ID Project in St. Kitts (Nov 2025)', url: 'https://www.biometricupdate.com/202511/taiwan-technical-mission-advances-digital-id-rollout-in-st-kitts-and-nevis' },
       { label: 'Red GEALC: St. Kitts & Nevis Country Profile', url: 'https://www.redgealc.org/paises/st-ktits-nevis/' }
@@ -366,23 +460,54 @@ const COUNTRIES_DATA = [
     scale: 'Digital government services in early stages; civil registry modernization',
     risk: 'Medium - Digital infrastructure limitations; political transition factors.',
     milestone: 'Elected to Red GEALC 2026 leadership (Oct 2025).',
+    vendor: 'National',
+    legalStatus: 'Preparatory',
+    idlacStatus: 'Not yet',
+    narrative: 'Only 5% digital ID ownership per World Bank ID4D data — the lowest in LAC, highlighting the widening digital equity divide. Elected to Red GEALC 2026 leadership (Oct 2025), signaling intent to accelerate. Digital infrastructure limitations and political transition factors remain barriers.',
     references: [
       { label: 'Red GEALC: Bolivia Elected to 2026 Leadership (Oct 2025)', url: 'https://www.redgealc.org/contenido-general/noticias/eleccion-de-autoridades-2026/' },
       { label: 'Red GEALC: Bolivia Country Profile', url: 'https://www.redgealc.org/paises/bolivia/' }
     ]
   },
   {
+    id: 'belize',
+    name: 'Belize',
+    coords: [17.1899, -88.4976],
+    maturity: 'PREPARATORY',
+    headline: 'National ID Bill Consultations Launched',
+    stats: 'Consultations launched Feb 3, 2026; three-year digital ID deployment plan',
+    tech: 'TBD — Legal foundation phase; unified identity management framework',
+    scale: 'National Identification Bill to establish legal basis for digital ID ecosystem',
+    risk: 'Medium - No foundational digital ID yet; legislative process may face delays.',
+    milestone: 'First formal legislative step toward national digital identity (Feb 2026).',
+    vendor: 'TBD',
+    legalStatus: 'Legislative phase (Feb 2026)',
+    idlacStatus: 'Not yet',
+    narrative: 'First formal legislative step toward national digital identity (Feb 2026). Country has zero foundational digital ID — this is arguably a High-impact prerequisite despite Medium rating. Three-year deployment plan follows the bill. Focus is on legal review and stakeholder engagement.',
+    references: [
+      { label: 'GOB: Consultations for National Identification Bill (Feb 2026)', url: 'https://www.pressoffice.gov.bz/gob-launches-consultations-for-the-development-of-the-national-identification-bill/' },
+      { label: 'Love FM: Government Launches Consultations on National ID Bill', url: 'https://lovefm.com/government-launches-consultations-on-national-identification-bill/' }
+    ]
+  },
+  {
     id: 'guyana',
     name: 'Guyana',
     coords: [4.8604, -58.9302],
-    maturity: 'PREPARATORY',
-    headline: 'National ID Modernization',
-    stats: 'National ID card system managed by GECOM',
-    tech: 'Biometric voter registration / National ID card',
-    scale: 'Oil-wealth driven modernization agenda; e-government services developing',
-    risk: 'Medium - Rapid economic growth offers opportunity but capacity constraints remain.',
-    milestone: 'Red GEALC member; digital government strategy developing.',
+    maturity: 'EMERGING',
+    headline: 'Veridos e-ID Rollout & Digital Government Sprint',
+    stats: '4,700+ public servants enrolled (late 2025); US$35.4M Veridos contract',
+    tech: 'Veridos e-ID System / biometric enrollment / GECOM registry',
+    scale: 'Full rollout target Q2 2026; oil-wealth driven modernization agenda',
+    risk: 'High - Data Protection Act unactivated; registration preceding statutory protections.',
+    milestone: 'Mandate to modernize most government services by mid-2026.',
+    vendor: 'Veridos',
+    legalStatus: 'RED FLAG: Data Protection Act unactivated',
+    idlacStatus: 'Not yet',
+    narrative: "Perhaps the most ambitious Caribbean digital transformation, fueled by oil revenues. US$35.4M Veridos contract targets a single e-ID distinguishing citizens from non-citizens. Critical execution risk: the \"legal-technical mismatch\" — registration proceeds while Data Protection Act remains unactivated. AG Nandlall argues infrastructure must precede law, but this creates a trust deficit and litigation exposure.",
     references: [
+      { label: 'BiometricUpdate: 4700 Enroll for Guyana Digital ID (Jan 2026)', url: 'https://www.biometricupdate.com/202601/4700-enroll-for-guyana-digital-id-ahead-of-full-rollout' },
+      { label: 'Kaieteur News: Govt Begins Rollout of E-ID Card (Dec 2025)', url: 'https://kaieteurnewsonline.com/2025/12/02/govt-begins-rollout-of-e-id-card/' },
+      { label: 'BiometricUpdate: Guyana Digital Govt Program by 2026 (Sep 2025)', url: 'https://www.biometricupdate.com/202509/guyana-president-reiterates-plan-to-fully-implement-digital-govt-program-by-2026' },
       { label: 'Red GEALC: Guyana Country Profile', url: 'https://www.redgealc.org/paises/guyana/' }
     ]
   }
@@ -431,12 +556,39 @@ const App = () => {
         opacity: 1,
         fillOpacity: 0.8
       }).addTo(mapInstance);
-      marker.on('click', () => setSelectedCountry(country));
+      marker.on('click', () => {
+        trackEvent('select_country', {
+          country_name: country.name,
+          country_id: country.id,
+          maturity_level: country.maturity,
+          interaction_method: 'map_click'
+        });
+        setSelectedCountry(country);
+      });
       marker.bindTooltip(`<b>${country.name}</b>`, { direction: 'top' });
+    });
+    mapInstance.on('zoomend', () => {
+      trackEvent('map_zoom', { zoom_level: mapInstance.getZoom() });
     });
     mapRef.current = mapInstance;
     return () => { if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; } };
   }, [libReady]);
+
+  // Track scroll depth in detail panel
+  useEffect(() => {
+    const panel = document.querySelector('[data-detail-panel]');
+    if (!panel) return;
+    let maxScroll = 0;
+    const onScroll = () => {
+      const pct = Math.round((panel.scrollTop / (panel.scrollHeight - panel.clientHeight)) * 100);
+      if (pct > maxScroll && (pct >= 25 && pct % 25 === 0 || pct === 100)) {
+        maxScroll = pct;
+        trackEvent('scroll_depth', { depth_percent: pct, country_name: selectedCountry.name });
+      }
+    };
+    panel.addEventListener('scroll', onScroll);
+    return () => panel.removeEventListener('scroll', onScroll);
+  }, [selectedCountry]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-900 text-slate-100 font-sans overflow-hidden">
@@ -450,7 +602,7 @@ const App = () => {
         </div>
         <div className="hidden md:block text-right">
           <span className="text-sm font-bold text-emerald-400 flex items-center gap-1 justify-end"><Globe className="w-4 h-4" /> Mercosur Digital Citizen: Active</span>
-          <p className="text-[10px] text-slate-400">Red GEALC: 30+ Member Nations | {COUNTRIES_DATA.length} Tracked</p>
+          <p className="text-[10px] text-slate-400">Red GEALC: 30+ Member Nations | {COUNTRIES_DATA.length} Tracked | <a href="cto-brief-issue13.md" className="text-blue-400 hover:text-blue-300 underline" onClick={() => trackEvent('click_cto_brief', { location: 'header' })}>CTO Brief</a></p>
         </div>
       </header>
 
@@ -469,12 +621,12 @@ const App = () => {
           <div className="p-3 bg-blue-900/20 border border-blue-800/50 rounded-lg">
              <p className="text-xs font-bold text-blue-300">Mercosur Digital Citizen</p>
              <p className="text-[10px] text-blue-200/70 mt-1">IDB & GEALC Network initiative enabling Argentina, Brazil, Paraguay, and Uruguay citizens to use national digital IDs for cross-border government services. Brazil-Uruguay: 39 services integrated. Inspired by EU eIDAS framework.</p>
-             <a href="https://www.biometricupdate.com/202411/mercosur-nations-launch-cross-border-digital-id-initiative" target="_blank" rel="noopener" className="text-[9px] text-blue-400 hover:text-blue-300 underline mt-1 block">Source: BiometricUpdate (Nov 2024)</a>
+             <a href="https://www.biometricupdate.com/202411/mercosur-nations-launch-cross-border-digital-id-initiative" target="_blank" rel="noopener" className="text-[9px] text-blue-400 hover:text-blue-300 underline mt-1 block" onClick={() => trackEvent('click_external_link', { link_name: 'Mercosur BiometricUpdate Source', link_url: 'https://www.biometricupdate.com/202411/mercosur-nations-launch-cross-border-digital-id-initiative' })}>Source: BiometricUpdate (Nov 2024)</a>
           </div>
           <div className="p-3 bg-slate-900/40 border border-slate-700 rounded-lg mt-3">
              <p className="text-xs font-bold text-slate-300">Red GEALC</p>
              <p className="text-[10px] text-slate-400 mt-1">Red Interamericana de Gobierno Digital — IDB/OAS-backed network of 30+ LAC member nations coordinating e-government and digital identity policy.</p>
-             <a href="https://www.redgealc.org/" target="_blank" rel="noopener" className="text-[9px] text-blue-400 hover:text-blue-300 underline mt-1 block">Official: redgealc.org</a>
+             <a href="https://www.redgealc.org/" target="_blank" rel="noopener" className="text-[9px] text-blue-400 hover:text-blue-300 underline mt-1 block" onClick={() => trackEvent('click_external_link', { link_name: 'Red GEALC Official', link_url: 'https://www.redgealc.org/' })}>Official: redgealc.org</a>
           </div>
         </aside>
 
@@ -482,13 +634,39 @@ const App = () => {
           <div ref={containerRef} className="w-full h-full z-10" />
         </div>
 
-        <aside className="hidden md:flex w-96 bg-slate-800 p-6 border-l border-slate-700 overflow-y-auto shrink-0 flex-col">
+        <aside data-detail-panel className="hidden md:flex w-96 bg-slate-800 p-6 border-l border-slate-700 overflow-y-auto shrink-0 flex-col">
           <div className="flex items-start justify-between mb-4">
             <h2 className="text-2xl font-bold">{selectedCountry.name}</h2>
             <span className={`text-xs font-bold px-3 py-1 rounded-full uppercase ${MATURITY_LEVELS[selectedCountry.maturity].bg}`}>{selectedCountry.maturity}</span>
           </div>
-          <p className="text-blue-400 font-medium italic mb-6">"{selectedCountry.headline}"</p>
+          <p className="text-blue-400 font-medium italic mb-4">"{selectedCountry.headline}"</p>
+          <div className="flex flex-wrap gap-2 mb-5">
+            {selectedCountry.vendor && (
+              <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-violet-900/60 text-violet-300 border border-violet-700/50">Vendor: {selectedCountry.vendor}</span>
+            )}
+            {selectedCountry.idlacStatus && (
+              <span className={`text-[9px] font-bold px-2 py-0.5 rounded border ${
+                selectedCountry.idlacStatus.includes('Live') ? 'bg-emerald-900/60 text-emerald-300 border-emerald-700/50' :
+                selectedCountry.idlacStatus === 'Onboarding' ? 'bg-blue-900/60 text-blue-300 border-blue-700/50' :
+                'bg-slate-800 text-slate-400 border-slate-600'
+              }`}>idLAC: {selectedCountry.idlacStatus}</span>
+            )}
+            {selectedCountry.legalStatus && (
+              <span className={`text-[9px] font-bold px-2 py-0.5 rounded border ${
+                selectedCountry.legalStatus.includes('RED FLAG') ? 'bg-red-900/60 text-red-300 border-red-700/50' :
+                selectedCountry.legalStatus.includes('risk') || selectedCountry.legalStatus.includes('Unclear') ? 'bg-amber-900/60 text-amber-300 border-amber-700/50' :
+                selectedCountry.legalStatus === 'Active' || selectedCountry.legalStatus.startsWith('Active') ? 'bg-emerald-900/60 text-emerald-300 border-emerald-700/50' :
+                'bg-slate-800 text-slate-400 border-slate-600'
+              }`}>Legal: {selectedCountry.legalStatus}</span>
+            )}
+          </div>
           <div className="space-y-4">
+            {selectedCountry.narrative && (
+              <div className="bg-slate-900/60 p-4 rounded-xl border border-slate-700">
+                <p className="text-[10px] text-slate-500 uppercase font-bold mb-1">Strategic Analysis</p>
+                <p className="text-xs text-slate-300 leading-relaxed">{selectedCountry.narrative}</p>
+              </div>
+            )}
             <div className="bg-slate-900 p-4 rounded-xl border border-slate-700">
               <p className="text-[10px] text-slate-500 uppercase font-bold mb-1">Scale/Volume</p>
               <p className="text-lg font-bold text-emerald-400">{selectedCountry.stats}</p>
@@ -514,7 +692,12 @@ const App = () => {
                 <ul className="space-y-1.5">
                   {selectedCountry.references.map((ref, i) => (
                     <li key={i}>
-                      <a href={ref.url} target="_blank" rel="noopener noreferrer" className="text-[10px] text-blue-300 hover:text-blue-200 underline leading-tight block">
+                      <a href={ref.url} target="_blank" rel="noopener noreferrer" className="text-[10px] text-blue-300 hover:text-blue-200 underline leading-tight block"
+                        onClick={() => trackEvent('click_reference', {
+                          country_name: selectedCountry.name,
+                          reference_label: ref.label,
+                          reference_url: ref.url
+                        })}>
                         {ref.label}
                       </a>
                     </li>
@@ -524,7 +707,7 @@ const App = () => {
             )}
           </div>
           <div className="mt-auto pt-4 border-t border-slate-700">
-            <p className="text-[9px] text-slate-500 leading-relaxed">Maturity classifications are editorial assessments based on publicly available sources. Statistics are sourced from referenced reports and may be approximate. Last verified: February 2026.</p>
+            <p className="text-[9px] text-slate-500 leading-relaxed">Maturity classifications are editorial assessments based on publicly available sources. Statistics are sourced from referenced reports and may be approximate. Last verified: February 2026. <a href="cto-brief-issue13.md" className="text-blue-400 hover:text-blue-300 underline" onClick={() => trackEvent('click_cto_brief', { location: 'footer' })}>Read the CTO Brief</a>.</p>
           </div>
         </aside>
       </main>
