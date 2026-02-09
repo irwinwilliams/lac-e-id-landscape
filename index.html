@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red GEALC & LAC e-ID Strategy Map</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+    
+    // Simple SVG Icon Components
+    const Shield = ({className}) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>;
+    const MapIcon = ({className}) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/></svg>;
+    const BarChart3 = ({className}) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>;
+    const Globe = ({className}) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>;
+    const Layers = ({className}) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="m12.83 2.18 8.83 5.1-8.83 5.1L4 7.28l8.83-5.1z"/><path d="m4 12 8.83 5.1 8.83-5.1"/><path d="m4 17 8.83 5.1 8.83-5.1"/></svg>;
+
+const MATURITY_LEVELS = {
+  ADVANCED: { label: 'Advanced', color: '#059669', bg: 'bg-emerald-600', description: 'Federated ecosystem, high volume, regional interoperability active.' },
+  HIGH: { label: 'High', color: '#2563eb', bg: 'bg-blue-600', description: 'National mandate, integrated with mobile-first services.' },
+  EMERGING: { label: 'Emerging', color: '#f59e0b', bg: 'bg-amber-500', description: 'In production/rollout, primary legislation active, scaling users.' },
+  PREPARATORY: { label: 'Preparatory', color: '#9ca3af', bg: 'bg-gray-400', description: 'Legislative phase or strategic pilot/procurement.' },
+};
+
+const COUNTRIES_DATA = [
+  {
+    id: 'chile',
+    name: 'Chile',
+    coords: [-35.6751, -71.5430],
+    maturity: 'ADVANCED',
+    headline: 'ClaveÚnica National Digital ID',
+    stats: '15M+ ClaveÚnica users',
+    tech: 'Idemia Biometric System (10-yr contract since 2022)',
+    scale: '1,700+ online public services integrated',
+    risk: 'Low - OECD recommends strengthening MFA and trust framework.',
+    milestone: '29M+ ID cards & 3.3M passports issued via Idemia since 2012.',
+    references: [
+      { label: 'OECD: Implementing Chile\'s National Digital Identity Strategy (Dec 2025)', url: 'https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/implementing-chile-s-national-digital-identity-strategy_e5ff1a19/04a67b8b-en.pdf' },
+      { label: 'BiometricUpdate: OECD Chile Digital ID Strategy (Dec 2025)', url: 'https://www.biometricupdate.com/202512/oecd-suggests-measures-to-strengthen-chiles-digital-id-rollout-strategy' },
+      { label: 'BiometricUpdate: Chile Extends Idemia Contract (Feb 2023)', url: 'https://www.biometricupdate.com/202302/chile-extends-idemia-contract-to-supply-and-support-digital-id-documents-by-a-year' },
+      { label: 'Registro Civil de Chile (Official)', url: 'https://www.registrocivil.cl/' }
+    ]
+  },
+  {
+    id: 'argentina',
+    name: 'Argentina',
+    coords: [-38.4161, -63.6167],
+    maturity: 'HIGH',
+    headline: 'Mi Argentina + QuarkID Ecosystem',
+    stats: 'Mi Argentina: National super-app; miBA: 3.6M users (Buenos Aires)',
+    tech: 'Mobile-first / QuarkID blockchain SSI (Buenos Aires city)',
+    scale: 'Buenos Aires miBA: 60+ verifiable credentials (birth certs, licenses, etc.)',
+    risk: 'Medium - QuarkID is city-level (Buenos Aires), not yet national.',
+    milestone: 'QuarkID recognized as UN Digital Public Good (Sep 2024).',
+    references: [
+      { label: 'BiometricUpdate: Buenos Aires QuarkID Decentralized Identity (Oct 2024)', url: 'https://www.biometricupdate.com/202410/buenos-aires-moves-from-centralized-to-decentralized-digital-identity-with-quarkid' },
+      { label: 'Mi Argentina (Official Government Portal)', url: 'https://www.argentina.gob.ar/miargentina' },
+      { label: 'QuarkID Digital Public Good Registry', url: 'https://app.digitalpublicgoods.net/r/quarkid' },
+      { label: 'BiometricUpdate: Argentina Biometric ID Verification (Sep 2024)', url: 'https://www.biometricupdate.com/202409/argentina-telcos-seal-deal-for-biometric-id-verification-with-govt-agencies' }
+    ]
+  },
+  {
+    id: 'uruguay',
+    name: 'Uruguay',
+    coords: [-32.5228, -55.7658],
+    maturity: 'ADVANCED',
+    headline: 'Mercosur Digital Citizen Hub',
+    stats: '39 cross-border services integrated with Brazil',
+    tech: 'ID Uruguay / AGESIC Federated Broker',
+    scale: 'First LAC country for cross-border digital ID with Brazil via Mercosur Digital Citizen',
+    risk: 'Low - Strong institutional backing (AGESIC, IDB partnership).',
+    milestone: 'Mercosur Digital Citizen pilot expanding to Argentina, Paraguay.',
+    references: [
+      { label: 'BiometricUpdate: Mercosur Cross-Border Digital ID Initiative (Nov 2024)', url: 'https://www.biometricupdate.com/202411/mercosur-nations-launch-cross-border-digital-id-initiative' },
+      { label: 'AGESIC - Agencia de Gobierno Electrónico (Official)', url: 'https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/' },
+      { label: 'Red GEALC: Cross-Border Identity at ID Foro 2025', url: 'https://www.redgealc.org/contenido-general/noticias/idforo/' },
+      { label: 'ID Uruguay Portal (Official)', url: 'https://id.uruguay.gub.uy/' }
+    ]
+  },
+  {
+    id: 'brazil',
+    name: 'Brazil',
+    coords: [-14.235, -51.9253],
+    maturity: 'HIGH',
+    headline: 'National Biometric Boarding & CIN',
+    stats: '50%+ of population uses gov.br digital ID on smartphone',
+    tech: 'gov.br / ICAO-compliant / Serpro biometric platform',
+    scale: 'Mandatory biometric boarding for airports & ports (policy in consultation Jan 2026)',
+    risk: 'Medium - LGPD consent issues; logistical complexity across states.',
+    milestone: 'First maritime port biometric pilot at Port of Santos (Feb 2026).',
+    references: [
+      { label: 'BiometricUpdate: Brazil Mandatory Biometric Boarding (Feb 2026)', url: 'https://www.biometricupdate.com/202602/brazil-prepares-to-introduce-mandatory-biometric-boarding-for-ports-and-airports' },
+      { label: 'BiometricUpdate: Mercosur Digital Citizen (Nov 2024)', url: 'https://www.biometricupdate.com/202411/mercosur-nations-launch-cross-border-digital-id-initiative' },
+      { label: 'gov.br Digital ID Platform (Official)', url: 'https://www.gov.br/' },
+      { label: 'Public Consultation: National Biometric ID Policy', url: 'https://brasilparticipativo.presidencia.gov.br/processes/ouvidoria' }
+    ]
+  },
+  {
+    id: 'costarica',
+    name: 'Costa Rica',
+    coords: [9.7489, -83.7534],
+    maturity: 'HIGH',
+    headline: 'National Digital Identity App Launched',
+    stats: 'Digital ID app launched Sep 2025 (GET Group / Radiográfica)',
+    tech: 'Digital Signature (Firma Digital) + new mobile digital ID',
+    scale: 'New identity card design with enhanced security (Oct 2025)',
+    risk: 'Low - Strong data privacy law (Ley 8968). TSE-managed.',
+    milestone: 'Expanded digital wallet with verifiable credentials planned.',
+    references: [
+      { label: 'BiometricUpdate: Costa Rica Rolls Out Digital Identity App (Sep 2025)', url: 'https://www.biometricupdate.com/202509/costa-rica-rolls-out-national-digital-identity-app' },
+      { label: 'BiometricUpdate: GET Group Maker of Costa Rica ID App (Oct 2025)', url: 'https://www.biometricupdate.com/202510/get-group-revealed-as-maker-of-costa-ricas-national-digital-id-app' },
+      { label: 'BiometricUpdate: Costa Rica New ID Card Design (Oct 2025)', url: 'https://www.biometricupdate.com/202510/costa-rica-unveils-new-identity-card-design-with-enhanced-security-features' },
+      { label: 'BiometricUpdate: Costa Rica Digital ID Plans (Apr 2024)', url: 'https://www.biometricupdate.com/202404/costa-rica-sets-out-to-launch-digital-ids-by-the-end-of-2025' }
+    ]
+  },
+  {
+    id: 'jamaica',
+    name: 'Jamaica',
+    coords: [18.1096, -77.2975],
+    maturity: 'EMERGING',
+    headline: 'NIDS / NIRA Rollout Underway',
+    stats: 'Pilot: 300 initial cards issued (Nov 2024); public enrollment from Jan 2025',
+    tech: 'NIRA biometric enrollment + data exchange platform',
+    scale: 'Joined 50-in-5 DPI campaign (May 2025); PM received first NIDS card',
+    risk: 'High - Government acknowledges "low trust environment"; voluntary adoption.',
+    milestone: 'Biometric enrollment centers + mobile units expanding across Jamaica.',
+    references: [
+      { label: 'BiometricUpdate: Jamaica Begins Rolling Out National ID (Nov 2024)', url: 'https://www.biometricupdate.com/202411/jamaica-begins-rolling-out-national-id' },
+      { label: 'BiometricUpdate: Jamaica Digital Trust Analysis (Jul 2025)', url: 'https://www.biometricupdate.com/202507/analysis-delves-into-digital-trust-barrier-facing-jamaicas-national-id' },
+      { label: 'BiometricUpdate: Jamaica Operationalizing Digital ID (Feb 2025)', url: 'https://www.biometricupdate.com/202502/jamaica-operationalizing-national-digital-id-with-data-exchange-platform' },
+      { label: 'BiometricUpdate: Jamaica Joins 50-in-5 DPI Campaign (May 2025)', url: 'https://www.biometricupdate.com/202505/50-in-5-dpi-campaign-adds-jamaica-and-mexico' },
+      { label: 'Jamaica Information Service: PM NIDS Card Launch', url: 'https://jis.gov.jm/prime-minister-their-excellencies-receive-nids-card/' }
+    ]
+  },
+  {
+    id: 'mexico',
+    name: 'Mexico',
+    coords: [23.6345, -102.5528],
+    maturity: 'EMERGING',
+    headline: 'Llave MX Biometric National ID Approved',
+    stats: '140M+ citizens in INE biometric database; Llave MX approved Apr 2025',
+    tech: 'Biometric CURP (fingerprints, iris, facial) / Idemia partnership / INE database',
+    scale: 'Joined 50-in-5 DPI campaign (May 2025); aims to digitize 80% of govt processes',
+    risk: 'High - Supreme Court struck down biometric phone register in 2021; similar legal challenges possible.',
+    milestone: 'Veracruz first state to issue biometric CURPs with high public uptake.',
+    references: [
+      { label: 'BiometricUpdate: Mexico New Biometric National ID (Apr 2025)', url: 'https://www.biometricupdate.com/202504/mexico-gets-new-biometric-national-identity-document-2' },
+      { label: 'BiometricUpdate: Mexico Joins 50-in-5 DPI Campaign (May 2025)', url: 'https://www.biometricupdate.com/202505/50-in-5-dpi-campaign-adds-jamaica-and-mexico' },
+      { label: 'BiometricUpdate: Mexico Could Become Brazil-Sized Digital ID Market (Sep 2025)', url: 'https://www.biometricupdate.com/202509/4idigital-boss-says-mexico-could-become-brazil-sized-digital-id-market' },
+      { label: 'ATDT - Agencia de Transformación Digital (Official)', url: 'https://www.gob.mx/atdt' }
+    ]
+  },
+  {
+    id: 'colombia',
+    name: 'Colombia',
+    coords: [4.5709, -74.2973],
+    maturity: 'HIGH',
+    headline: 'Cédula Digital 2.0 & Financial Inclusion',
+    stats: '5M+ digital IDs issued as of Jul 2024; 74M civil records digitized',
+    tech: 'Cédula Digital 2.0 mobile app / Idemia facial biometrics / RNEC',
+    scale: 'Digital ID valid as travel document in Andean region; bank facial auth pilot',
+    risk: 'Medium - Ordered World (Worldcoin) shutdown Oct 2025 over data protection; privacy concerns remain.',
+    milestone: 'Digital Identity 2.0 launched Nov 2023 with biometric transactions and digital signatures.',
+    references: [
+      { label: 'BiometricUpdate: Colombia Launches Digital Identity 2.0 (Nov 2023)', url: 'https://www.biometricupdate.com/202311/colombia-launches-digital-identity-2-0' },
+      { label: 'BiometricUpdate: Colombia Digital ID Financial Inclusion (Aug 2024)', url: 'https://www.biometricupdate.com/202408/colombias-digital-identity-initiative-sets-up-financial-inclusion-gains' },
+      { label: 'BiometricUpdate: Colombia Orders World Shutdown (Oct 2025)', url: 'https://www.biometricupdate.com/202510/colombia-orders-world-shut-down-citing-biometrics-compliance-failures' },
+      { label: 'BiometricUpdate: US-Colombia Biometric Data Sharing Pact (Mar 2025)', url: 'https://www.biometricupdate.com/202503/united-states-and-colombia-deepen-security-ties-with-biometric-data-sharing-pact' }
+    ]
+  },
+  {
+    id: 'peru',
+    name: 'Peru',
+    coords: [-9.19, -75.0152],
+    maturity: 'EMERGING',
+    headline: 'DNI Electrónico & MOSIP Partnership',
+    stats: 'RENIEC national registry with biometric database; Tech5 face biometrics deployed (Feb 2025)',
+    tech: 'DNI Electrónico / RENIEC / MOSIP agreement (Mar 2024) / Tech5 facial recognition',
+    scale: 'Biometric scanners deployed at Jorge Chávez Intl Airport; US-Peru prison biometrics cooperation',
+    risk: 'Medium - RENIEC faced institutional criticism in 2024; governance instability.',
+    milestone: 'MOSIP signed agreement Mar 2024 to support inclusive digital ID in Peru and LATAM.',
+    references: [
+      { label: 'BiometricUpdate: Peru RENIEC Chooses Tech5 Face Biometrics (Feb 2025)', url: 'https://www.biometricupdate.com/202502/perus-reniec-chooses-tech5-for-face-biometrics-platform' },
+      { label: 'BiometricUpdate: MOSIP Signs Peru Agreement (Mar 2024)', url: 'https://www.biometricupdate.com/202403/mosip-signs-peru-agreement-commits-to-inclusive-digital-id-pursuits-in-latam' },
+      { label: 'BiometricUpdate: Peru Airport Biometric Scanners (Feb 2025)', url: 'https://www.biometricupdate.com/202502/peru-immigration-dept-deploys-integrated-biometrics-scanners-at-jorge-chavez-intl-airport' },
+      { label: 'BiometricUpdate: US Expands Biometric Cooperation with Peru (Jan 2026)', url: 'https://www.biometricupdate.com/202601/us-expands-biometric-security-cooperation-abroad' }
+    ]
+  },
+  {
+    id: 'paraguay',
+    name: 'Paraguay',
+    coords: [-23.4425, -58.4438],
+    maturity: 'PREPARATORY',
+    headline: 'Mercosur Digital Citizen Expansion Target',
+    stats: 'Target country for Mercosur Digital Citizen cross-border ID system',
+    tech: 'National civil registry modernization underway',
+    scale: 'Included in Mercosur Digital Citizen pilot expansion (alongside Argentina)',
+    risk: 'Medium - Dependent on regional integration timeline; digital infrastructure gaps.',
+    milestone: 'Mercosur Digital Citizen pilot expanding to include Paraguay.',
+    references: [
+      { label: 'BiometricUpdate: Mercosur Cross-Border Digital ID (Nov 2024)', url: 'https://www.biometricupdate.com/202411/mercosur-nations-launch-cross-border-digital-id-initiative' },
+      { label: 'Red GEALC: Paraguay Country Profile', url: 'https://www.redgealc.org/paises/paraguay/' }
+    ]
+  },
+  {
+    id: 'ecuador',
+    name: 'Ecuador',
+    coords: [-1.8312, -78.1834],
+    maturity: 'PREPARATORY',
+    headline: 'Digital Government & Civil Registry Modernization',
+    stats: 'Cédula de identidad with biometric features; DINARDAP data management',
+    tech: 'Civil registry digitization / Gobierno Electrónico platform',
+    scale: 'E-government services portal; electronic signature framework active',
+    risk: 'Medium - Political instability and security challenges divert focus from digital ID.',
+    milestone: 'EU-LAC Digital Alliance participant; e-signature framework operational.',
+    references: [
+      { label: 'Red GEALC: Ecuador Country Profile', url: 'https://www.redgealc.org/paises/ecuador/' },
+      { label: 'BiometricUpdate: EU-LAC Digital Alliance Policy Dialogue (May 2025)', url: 'https://www.biometricupdate.com/202505/eu-lac-nations-agree-to-foster-digital-govt-interoperable-dpi-for-shared-growth' }
+    ]
+  },
+  {
+    id: 'panama',
+    name: 'Panama',
+    coords: [8.538, -80.7821],
+    maturity: 'PREPARATORY',
+    headline: 'AIG Digital Transformation Strategy',
+    stats: 'Cédula de identidad personal; Tribunal Electoral biometric registry',
+    tech: 'National civil registry with biometric capture / AIG digital agenda',
+    scale: 'E-government portal; digital signature legislation in place',
+    risk: 'Medium - Implementation pace slow; limited public digital ID services.',
+    milestone: 'Red GEALC member with active participation in regional digital identity dialogues.',
+    references: [
+      { label: 'Red GEALC: Panama Country Profile', url: 'https://www.redgealc.org/paises/panama/' },
+      { label: 'BiometricUpdate: EU-LAC Digital Alliance (May 2025)', url: 'https://www.biometricupdate.com/202505/eu-lac-nations-agree-to-foster-digital-govt-interoperable-dpi-for-shared-growth' }
+    ]
+  },
+  {
+    id: 'dominicanrepublic',
+    name: 'Dominican Republic',
+    coords: [18.7357, -70.1627],
+    maturity: 'EMERGING',
+    headline: 'Cédula de Identidad Digital Rollout',
+    stats: 'JCE (Junta Central Electoral) biometric ID card system operational',
+    tech: 'Biometric cédula with chip / JCE centralized registry / e-government portal',
+    scale: 'Digital government strategy under OGTIC (Oficina Gubernamental de TIC)',
+    risk: 'Low-Medium - Strong institutional framework; digital services expanding.',
+    milestone: 'OGTIC advancing digital government interoperability and citizen services.',
+    references: [
+      { label: 'Red GEALC: Dominican Republic Country Profile', url: 'https://www.redgealc.org/paises/republica-dominicana/' },
+      { label: 'OGTIC - Oficina Gubernamental de TIC (Official)', url: 'https://ogtic.gob.do/' }
+    ]
+  },
+  {
+    id: 'elsalvador',
+    name: 'El Salvador',
+    coords: [13.7942, -88.8965],
+    maturity: 'PREPARATORY',
+    headline: 'DUI Digital & Bitcoin Integration Focus',
+    stats: 'DUI (Documento Único de Identidad) biometric card system',
+    tech: 'RNPN biometric registry / DUI with fingerprints / Chivo Wallet digital identity',
+    scale: 'Bitcoin legal tender ecosystem; digital government services emerging',
+    risk: 'High - Political centralization concerns; crypto-ID linkage is experimental.',
+    milestone: 'Unique focus on cryptocurrency-linked identity in the region.',
+    references: [
+      { label: 'Red GEALC: El Salvador Country Profile', url: 'https://www.redgealc.org/paises/el-salvador/' }
+    ]
+  },
+  {
+    id: 'guatemala',
+    name: 'Guatemala',
+    coords: [15.7835, -90.2308],
+    maturity: 'PREPARATORY',
+    headline: 'EU-Supported Digital Government Initiative',
+    stats: 'DPI (Documento Personal de Identificación) biometric system via RENAP',
+    tech: 'RENAP biometric civil registry / EU-funded digital government project',
+    scale: 'Hosted XIX Red GEALC Annual Meeting (Oct 2025); EU Global Gateway digital govt project',
+    risk: 'High - Governance challenges; limited digital infrastructure in rural areas.',
+    milestone: 'XIX Red GEALC Annual Meeting hosted in Guatemala (Oct 2025).',
+    references: [
+      { label: 'Red GEALC: XIX Annual Meeting in Guatemala (Oct 2025)', url: 'https://www.redgealc.org/contenido-general/noticias/xix-reunion-anual-de-la-red-gealc/' },
+      { label: 'BiometricUpdate: EU-LAC Digital Alliance (May 2025)', url: 'https://www.biometricupdate.com/202505/eu-lac-nations-agree-to-foster-digital-govt-interoperable-dpi-for-shared-growth' },
+      { label: 'Red GEALC: Guatemala Country Profile', url: 'https://www.redgealc.org/paises/guatemala/' }
+    ]
+  },
+  {
+    id: 'trinidadtobago',
+    name: 'Trinidad & Tobago',
+    coords: [10.6918, -61.2225],
+    maturity: 'PREPARATORY',
+    headline: 'EU-Funded Digital Justice & National ID Modernization',
+    stats: 'National ID card system operational; digital govt services in early stages',
+    tech: 'National ID card with biometrics / EU-funded digital justice initiative',
+    scale: 'EU Global Gateway digital justice project active; e-government services expanding',
+    risk: 'Medium - Implementation capacity constraints; public uptake uncertain.',
+    milestone: 'EU-LAC Digital Alliance digital justice initiative underway.',
+    references: [
+      { label: 'BiometricUpdate: EU-LAC Digital Alliance (May 2025)', url: 'https://www.biometricupdate.com/202505/eu-lac-nations-agree-to-foster-digital-govt-interoperable-dpi-for-shared-growth' },
+      { label: 'Red GEALC: Trinidad and Tobago Country Profile', url: 'https://www.redgealc.org/paises/trinidad-and-tobago/' }
+    ]
+  },
+  {
+    id: 'barbados',
+    name: 'Barbados',
+    coords: [13.1939, -59.5432],
+    maturity: 'PREPARATORY',
+    headline: 'EU-Funded Digital Health & National ID',
+    stats: 'National registration system; digital health initiative with EU support',
+    tech: 'National ID card system / EU Global Gateway digital health project',
+    scale: 'EU-funded digital health project active; government digitalization ongoing',
+    risk: 'Low-Medium - Small population advantage; strong governance institutions.',
+    milestone: 'EU-LAC Digital Alliance digital health project in Barbados.',
+    references: [
+      { label: 'BiometricUpdate: EU-LAC Digital Alliance (May 2025)', url: 'https://www.biometricupdate.com/202505/eu-lac-nations-agree-to-foster-digital-govt-interoperable-dpi-for-shared-growth' },
+      { label: 'Red GEALC: Barbados Country Profile', url: 'https://www.redgealc.org/paises/barbados/' }
+    ]
+  },
+  {
+    id: 'honduras',
+    name: 'Honduras',
+    coords: [15.2, -86.2419],
+    maturity: 'PREPARATORY',
+    headline: 'DNI Biometric Card & Civil Registry Reform',
+    stats: 'DNI (Documento Nacional de Identificación) with biometric features',
+    tech: 'RNP (Registro Nacional de las Personas) biometric enrollment',
+    scale: 'Civil registry modernization with international support; e-government services limited',
+    risk: 'High - Governance and security challenges; digital infrastructure gaps.',
+    milestone: 'Red GEALC member; civil registry modernization ongoing.',
+    references: [
+      { label: 'Red GEALC: Honduras Country Profile', url: 'https://www.redgealc.org/paises/honduras/' }
+    ]
+  },
+  {
+    id: 'stkittsnevis',
+    name: 'St. Kitts & Nevis',
+    coords: [17.3578, -62.782],
+    maturity: 'PREPARATORY',
+    headline: 'Biometric CBI + Taiwan Digital ID Project',
+    stats: 'Biometric verification for CBI program launching Q1 2026',
+    tech: 'Fingerprint + facial biometrics for CBI / Taiwan-assisted Digital Identity Authentication Project',
+    scale: 'Taiwan Technical Mission advancing digital ID infrastructure (Nov 2025)',
+    risk: 'Low - Small-state advantage; strong international partnerships.',
+    milestone: 'CBI biometric verification + e-government digital identity roadmap.',
+    references: [
+      { label: 'BiometricUpdate: St. Kitts Biometric CBI Program (Feb 2026)', url: 'https://www.biometricupdate.com/202602/st-kitts-and-nevis-adds-biometric-verification-to-citizenship-by-investment-program' },
+      { label: 'BiometricUpdate: Taiwan Digital ID Project in St. Kitts (Nov 2025)', url: 'https://www.biometricupdate.com/202511/taiwan-technical-mission-advances-digital-id-rollout-in-st-kitts-and-nevis' },
+      { label: 'Red GEALC: St. Kitts & Nevis Country Profile', url: 'https://www.redgealc.org/paises/st-ktits-nevis/' }
+    ]
+  },
+  {
+    id: 'bolivia',
+    name: 'Bolivia',
+    coords: [-16.2902, -63.5887],
+    maturity: 'PREPARATORY',
+    headline: 'SEGIP Digital Identity Modernization',
+    stats: 'Cédula de Identidad managed by SEGIP; biometric enrollment expanding',
+    tech: 'SEGIP (Servicio General de Identificación Personal) / biometric cédula',
+    scale: 'Digital government services in early stages; civil registry modernization',
+    risk: 'Medium - Digital infrastructure limitations; political transition factors.',
+    milestone: 'Elected to Red GEALC 2026 leadership (Oct 2025).',
+    references: [
+      { label: 'Red GEALC: Bolivia Elected to 2026 Leadership (Oct 2025)', url: 'https://www.redgealc.org/contenido-general/noticias/eleccion-de-autoridades-2026/' },
+      { label: 'Red GEALC: Bolivia Country Profile', url: 'https://www.redgealc.org/paises/bolivia/' }
+    ]
+  },
+  {
+    id: 'guyana',
+    name: 'Guyana',
+    coords: [4.8604, -58.9302],
+    maturity: 'PREPARATORY',
+    headline: 'National ID Modernization',
+    stats: 'National ID card system managed by GECOM',
+    tech: 'Biometric voter registration / National ID card',
+    scale: 'Oil-wealth driven modernization agenda; e-government services developing',
+    risk: 'Medium - Rapid economic growth offers opportunity but capacity constraints remain.',
+    milestone: 'Red GEALC member; digital government strategy developing.',
+    references: [
+      { label: 'Red GEALC: Guyana Country Profile', url: 'https://www.redgealc.org/paises/guyana/' }
+    ]
+  }
+];
+
+const App = () => {
+  const [selectedCountry, setSelectedCountry] = useState(COUNTRIES_DATA[0]);
+  const [libReady, setLibReady] = useState(false);
+  const mapRef = useRef(null);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (window.L && window.L.map) {
+      setLibReady(true);
+      return;
+    }
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(link);
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.async = true;
+    script.onload = () => {
+      const checkInterval = setInterval(() => {
+        if (window.L && window.L.map) {
+          setLibReady(true);
+          clearInterval(checkInterval);
+        }
+      }, 100);
+    };
+    document.head.appendChild(script);
+  }, []);
+
+  useEffect(() => {
+    if (!libReady || !window.L || !window.L.map || !containerRef.current || mapRef.current) return;
+    const L = window.L;
+    const mapInstance = L.map(containerRef.current, { center: [-15, -60], zoom: 3 });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OSM' }).addTo(mapInstance);
+    COUNTRIES_DATA.forEach((country) => {
+      const marker = L.circleMarker(country.coords, {
+        radius: 8,
+        fillColor: MATURITY_LEVELS[country.maturity].color,
+        color: '#ffffff',
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.8
+      }).addTo(mapInstance);
+      marker.on('click', () => setSelectedCountry(country));
+      marker.bindTooltip(`<b>${country.name}</b>`, { direction: 'top' });
+    });
+    mapRef.current = mapInstance;
+    return () => { if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; } };
+  }, [libReady]);
+
+  return (
+    <div className="flex flex-col h-screen bg-slate-900 text-slate-100 font-sans overflow-hidden">
+      <header className="p-4 bg-slate-800 border-b border-slate-700 flex justify-between items-center z-50">
+        <div className="flex items-center gap-3">
+          <div className="bg-blue-600 p-2 rounded-lg"><Shield className="w-6 h-6" /></div>
+          <div>
+            <h1 className="text-xl font-bold">Red GEALC & LAC e-ID Strategy Map</h1>
+            <p className="text-xs text-slate-400">Strategic Intelligence • February 2026</p>
+          </div>
+        </div>
+        <div className="hidden md:block text-right">
+          <span className="text-sm font-bold text-emerald-400 flex items-center gap-1 justify-end"><Globe className="w-4 h-4" /> Mercosur Digital Citizen: Active</span>
+          <p className="text-[10px] text-slate-400">Red GEALC: 30+ Member Nations | {COUNTRIES_DATA.length} Tracked</p>
+        </div>
+      </header>
+
+      <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
+        <aside className="w-full md:w-80 bg-slate-800 p-4 border-r border-slate-700 overflow-y-auto shrink-0">
+          <h2 className="text-xs font-bold text-slate-400 uppercase mb-4 flex items-center gap-2"><BarChart3 className="w-4 h-4" /> Maturity Model</h2>
+          <div className="space-y-2 mb-6">
+            {Object.entries(MATURITY_LEVELS).map(([k, v]) => (
+              <div key={k} className={`p-2 rounded border border-slate-700 bg-slate-900/40`}>
+                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded uppercase ${v.bg}`}>{v.label}</span>
+                <p className="text-[11px] text-slate-400 mt-1">{v.description}</p>
+              </div>
+            ))}
+          </div>
+          <h2 className="text-xs font-bold text-slate-400 uppercase mb-4 flex items-center gap-2"><Layers className="w-4 h-4" /> Interoperability Layers</h2>
+          <div className="p-3 bg-blue-900/20 border border-blue-800/50 rounded-lg">
+             <p className="text-xs font-bold text-blue-300">Mercosur Digital Citizen</p>
+             <p className="text-[10px] text-blue-200/70 mt-1">IDB & GEALC Network initiative enabling Argentina, Brazil, Paraguay, and Uruguay citizens to use national digital IDs for cross-border government services. Brazil-Uruguay: 39 services integrated. Inspired by EU eIDAS framework.</p>
+             <a href="https://www.biometricupdate.com/202411/mercosur-nations-launch-cross-border-digital-id-initiative" target="_blank" rel="noopener" className="text-[9px] text-blue-400 hover:text-blue-300 underline mt-1 block">Source: BiometricUpdate (Nov 2024)</a>
+          </div>
+          <div className="p-3 bg-slate-900/40 border border-slate-700 rounded-lg mt-3">
+             <p className="text-xs font-bold text-slate-300">Red GEALC</p>
+             <p className="text-[10px] text-slate-400 mt-1">Red Interamericana de Gobierno Digital — IDB/OAS-backed network of 30+ LAC member nations coordinating e-government and digital identity policy.</p>
+             <a href="https://www.redgealc.org/" target="_blank" rel="noopener" className="text-[9px] text-blue-400 hover:text-blue-300 underline mt-1 block">Official: redgealc.org</a>
+          </div>
+        </aside>
+
+        <div className="flex-1 relative bg-slate-950">
+          <div ref={containerRef} className="w-full h-full z-10" />
+        </div>
+
+        <aside className="hidden md:flex w-96 bg-slate-800 p-6 border-l border-slate-700 overflow-y-auto shrink-0 flex-col">
+          <div className="flex items-start justify-between mb-4">
+            <h2 className="text-2xl font-bold">{selectedCountry.name}</h2>
+            <span className={`text-xs font-bold px-3 py-1 rounded-full uppercase ${MATURITY_LEVELS[selectedCountry.maturity].bg}`}>{selectedCountry.maturity}</span>
+          </div>
+          <p className="text-blue-400 font-medium italic mb-6">"{selectedCountry.headline}"</p>
+          <div className="space-y-4">
+            <div className="bg-slate-900 p-4 rounded-xl border border-slate-700">
+              <p className="text-[10px] text-slate-500 uppercase font-bold mb-1">Scale/Volume</p>
+              <p className="text-lg font-bold text-emerald-400">{selectedCountry.stats}</p>
+              <p className="text-xs text-slate-400 mt-2">{selectedCountry.scale}</p>
+            </div>
+            <div className="bg-slate-900 p-4 rounded-xl border border-slate-700">
+              <p className="text-[10px] text-slate-500 uppercase font-bold mb-1">Architecture</p>
+              <p className="text-sm">{selectedCountry.tech}</p>
+            </div>
+            <div className={`p-4 rounded-xl border ${selectedCountry.risk.includes('High') ? 'border-red-900/50 bg-red-950/20' : 'border-slate-700 bg-slate-900'}`}>
+              <p className="text-[10px] text-slate-500 uppercase font-bold mb-1">Strategic Risk</p>
+              <p className="text-xs">{selectedCountry.risk}</p>
+            </div>
+            {selectedCountry.milestone && (
+              <div className="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                <p className="text-[10px] text-slate-500 uppercase font-bold mb-1">Key Milestone</p>
+                <p className="text-xs">{selectedCountry.milestone}</p>
+              </div>
+            )}
+            {selectedCountry.references && selectedCountry.references.length > 0 && (
+              <div className="bg-slate-900 p-4 rounded-xl border border-blue-900/50">
+                <p className="text-[10px] text-blue-400 uppercase font-bold mb-2">References & Sources</p>
+                <ul className="space-y-1.5">
+                  {selectedCountry.references.map((ref, i) => (
+                    <li key={i}>
+                      <a href={ref.url} target="_blank" rel="noopener noreferrer" className="text-[10px] text-blue-300 hover:text-blue-200 underline leading-tight block">
+                        {ref.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+          <div className="mt-auto pt-4 border-t border-slate-700">
+            <p className="text-[9px] text-slate-500 leading-relaxed">Maturity classifications are editorial assessments based on publicly available sources. Statistics are sourced from referenced reports and may be approximate. Last verified: February 2026.</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+  );
+};
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+  </script>
+</body>
+</html>
